@@ -175,6 +175,35 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
 .kvittering .sum span:last-child{color:var(--accent-ink)}
 .ferdig .info{color:var(--muted);font-size:11px;margin-top:10px}
 
+/* bytte mellom kunde og frilanser */
+.bytt{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px;padding:4px;border-radius:999px;background:var(--surface);max-width:100%}
+.bytt button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.bytt button[aria-pressed=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(10,10,11,.12)}
+
+/* kundeskjermer */
+.app-tittel{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.skjemafelt{display:grid;gap:7px;margin-top:10px}
+.skjemafelt div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:10.5px;color:var(--muted)}
+.skjemafelt b{display:block;color:var(--fg);font-size:12.5px;font-weight:600}
+.skjemafelt .valgt{border-color:var(--accent)}
+.knapp2{height:36px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--surface2);font-weight:700;font-size:12.5px;margin-top:8px}
+.merkelapp{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:10px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:11px}
+.merkelapp .ic{width:12px;height:12px}
+.profil{display:flex;gap:10px;align-items:center;margin-top:12px}
+.avatar{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:none;background:linear-gradient(135deg,#0E7C57,#34C68E);color:#fff;font-weight:800;font-size:15px}
+.profil b{font-size:15px;display:block}
+.profil span{color:var(--muted);font-size:11px}
+.galleri{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}
+.galleri i{aspect-ratio:1;border-radius:7px;background:linear-gradient(150deg,var(--surface2),var(--surface))}
+.galleri i:nth-child(2){background:linear-gradient(160deg,var(--accent-soft),var(--surface2))}
+.galleri i:nth-child(4){background:linear-gradient(200deg,var(--surface),var(--accent-soft))}
+.galleri i:nth-child(6){background:linear-gradient(120deg,var(--accent-soft),var(--surface))}
+.oppsum{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:2px 10px}
+.oppsum div{display:flex;justify-content:space-between;padding:6px 0;font-size:11.5px}
+.oppsum div+div{border-top:1px solid var(--line)}
+.oppsum span:first-child{color:var(--muted)}
+.oppsum span:last-child{font-weight:700}
+
 /* ---------- bunn ---------- */
 .bunn{border-top:1px solid var(--line);padding:20px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
 .bunn .wrap{display:flex;flex-wrap:wrap;gap:8px 18px}
@@ -309,9 +338,76 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
       <span class="merke">Forhåndsvisning</span>
       <h2 id="forhand-tittel">Slik blir appen</h2>
       <p class="ingress">Appen er under utvikling. Slik ser den ut når den er ferdig.</p>
+      <div class="bytt" role="group" aria-label="Vis appen som">
+        <button type="button" data-sett="kunde" aria-pressed="true">Jeg trenger fotograf</button>
+        <button type="button" data-sett="frilanser" aria-pressed="false">Jeg tar oppdrag</button>
+      </div>
 
       <div class="telefoner" id="telefoner">
-        <figure class="telefon" id="skjerm-1">
+        <figure class="telefon" data-sett="kunde">
+          <div class="ramme" role="img" aria-label="Skjerm der du legger ut oppdraget Konfirmasjonsbilder på Nesbru til {{EKSEMPEL_PRIS}}">
+            <div class="skjerm" aria-hidden="true">
+              <div class="status"><span>9:41</span><i><span></span></i></div>
+              <div class="app">
+                <div class="tilbake"><svg class="ic"><use href="#i-tilbake"/></svg>Avbryt</div>
+                <div class="app-tittel">Nytt oppdrag</div>
+                <div class="chips"><span>Foto</span><span>Video</span></div>
+                <div class="skjemafelt">
+                  <div class="valgt">Hva trenger du?<b>Konfirmasjonsbilder</b></div>
+                  <div>Sted<b>Nesbru, Asker</b></div>
+                  <div>Dato<b>Lørdag 9. mai</b></div>
+                  <div>Pris<b>{{EKSEMPEL_PRIS}}</b></div>
+                  <div>Beskrivelse<b>Bilder av familien, ca. to timer</b></div>
+                </div>
+                <div class="appknapp">Legg ut oppdraget</div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Legg ut det du trenger</figcaption>
+        </figure>
+
+        <figure class="telefon" data-sett="kunde">
+          <div class="ramme" role="img" aria-label="Skjerm som viser at fotografen Maria L. har tatt oppdraget, med bilder fra porteføljen hennes">
+            <div class="skjerm" aria-hidden="true">
+              <div class="status"><span>9:41</span><i><span></span></i></div>
+              <div class="app">
+                <div class="tilbake"><svg class="ic"><use href="#i-tilbake"/></svg>Mine oppdrag</div>
+                <span class="merkelapp"><svg class="ic"><use href="#i-hake"/></svg>Oppdraget er tatt</span>
+                <div class="profil"><div class="avatar">ML</div><div><b>Maria L.</b><span>Fotograf · Asker</span></div></div>
+                <div class="galleri"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="oppsum">
+                  <div><span>Oppdrag</span><span>Konfirmasjonsbilder</span></div>
+                  <div><span>Dato</span><span>Lørdag 9. mai</span></div>
+                  <div><span>Pris</span><span>{{EKSEMPEL_PRIS}}</span></div>
+                </div>
+                <div class="appknapp" style="margin-top:auto">Send melding</div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Se hvem som tar jobben</figcaption>
+        </figure>
+
+        <figure class="telefon" data-sett="kunde">
+          <div class="ramme" role="img" aria-label="Skjerm som viser betaling fullført. Du har betalt {{EKSEMPEL_PRIS}} uten gebyr. Pengene går til fotografen når du har godkjent bildene">
+            <div class="skjerm" aria-hidden="true">
+              <div class="status"><span>9:41</span><i><span></span></i></div>
+              <div class="app ferdig">
+                <div class="stor-hake"><svg class="ic"><use href="#i-hake"/></svg></div>
+                <h3>Betaling fullført</h3>
+                <div class="sted"><svg class="ic"><use href="#i-pin"/></svg>Konfirmasjonsbilder · Nesbru</div>
+                <div class="kvittering">
+                  <div><span>Oppdrag</span><span>{{EKSEMPEL_PRIS}}</span></div>
+                  <div><span>Gebyr for deg</span><span>0&nbsp;kr</span></div>
+                  <div class="sum"><span>Du har betalt</span><span>{{EKSEMPEL_PRIS}}</span></div>
+                </div>
+                <p class="info">Pengene går til Maria når du har godkjent bildene.</p>
+                <div class="appknapp">Se oppdraget</div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Betal trygt i appen</figcaption>
+        </figure>
+        <figure class="telefon" data-sett="frilanser" hidden>
           <div class="ramme" role="img" aria-label="Skjerm som viser fire oppdrag i nærheten med tittel, sted, pris og tid">
             <div class="skjerm" aria-hidden="true">
               <div class="status"><span>9:41</span><i><span></span></i></div>
@@ -331,7 +427,7 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
           <figcaption>Finn oppdrag i nærheten</figcaption>
         </figure>
 
-        <figure class="telefon" id="skjerm-2">
+        <figure class="telefon" data-sett="frilanser" hidden>
           <div class="ramme" role="img" aria-label="Skjerm som viser oppdraget Konfirmasjonsbilder på Nesbru til {{EKSEMPEL_PRIS}}, med en knapp for å ta oppdraget">
             <div class="skjerm" aria-hidden="true">
               <div class="status"><span>9:41</span><i><span></span></i></div>
@@ -350,7 +446,7 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
           <figcaption>Ta oppdraget med ett trykk</figcaption>
         </figure>
 
-        <figure class="telefon" id="skjerm-3">
+        <figure class="telefon" data-sett="frilanser" hidden>
           <div class="ramme" role="img" aria-label="Skjerm som viser betaling fullført. Oppdrag {{EKSEMPEL_PRIS}}, gebyr {{GEBYR}} prosent, du får utbetalt {{EKSEMPEL_UTBETALT}}">
             <div class="skjerm" aria-hidden="true">
               <div class="status"><span>9:41</span><i><span></span></i></div>
@@ -372,9 +468,9 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
         </figure>
       </div>
       <div class="prikker" id="prikker">
-        <button type="button" aria-label="Vis skjerm 1" aria-current="true" data-mal="skjerm-1"></button>
-        <button type="button" aria-label="Vis skjerm 2" data-mal="skjerm-2"></button>
-        <button type="button" aria-label="Vis skjerm 3" data-mal="skjerm-3"></button>
+        <button type="button" aria-label="Vis skjerm 1" aria-current="true"></button>
+        <button type="button" aria-label="Vis skjerm 2" aria-current="false"></button>
+        <button type="button" aria-label="Vis skjerm 3" aria-current="false"></button>
       </div>
     </div>
   </section>
@@ -463,22 +559,40 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
     });
   });
 
-  // Prikkene under karusellen på mobil.
+  // Forhåndsvisning: bytt mellom kunde og frilanser, og prikker under karusellen på mobil.
   var rad = document.getElementById('telefoner');
+  var skjermer = [].slice.call(rad.querySelectorAll('.telefon'));
   var prikker = [].slice.call(document.querySelectorAll('#prikker button'));
-  prikker.forEach(function (p) {
+  var bryterKnapper = [].slice.call(document.querySelectorAll('.bytt button'));
+  var aktive = function () { return skjermer.filter(function (s) { return !s.hidden; }); };
+  function markerPrikk(i) { prikker.forEach(function (p, j) { p.setAttribute('aria-current', i === j ? 'true' : 'false'); }); }
+
+  function visSett(sett) {
+    bryterKnapper.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sett === sett ? 'true' : 'false'); });
+    skjermer.forEach(function (s) { s.hidden = s.dataset.sett !== sett; });
+    rad.scrollLeft = 0;
+    markerPrikk(0);
+  }
+  bryterKnapper.forEach(function (b) { b.addEventListener('click', function () { visSett(b.dataset.sett); }); });
+
+  // Velger noen rolle i skjemaet, viser vi skjermene for den rollen.
+  [].forEach.call(skjema.querySelectorAll('input[name=role]'), function (r) {
+    r.addEventListener('change', function () { visSett(r.value === 'tar_oppdrag' ? 'frilanser' : 'kunde'); });
+  });
+
+  prikker.forEach(function (p, i) {
     p.addEventListener('click', function () {
-      var mal = document.getElementById(p.dataset.mal);
-      rad.scrollTo({ left: mal.offsetLeft - (rad.clientWidth - mal.offsetWidth) / 2 });
+      var mal = aktive()[i];
+      rad.scrollTo({ left: mal.offsetLeft - rad.offsetLeft - (rad.clientWidth - mal.offsetWidth) / 2 });
     });
   });
   if ('IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (oppf) {
       oppf.forEach(function (o) {
-        if (o.isIntersecting) prikker.forEach(function (p) { p.setAttribute('aria-current', p.dataset.mal === o.target.id ? 'true' : 'false'); });
+        if (o.isIntersecting) markerPrikk(aktive().indexOf(o.target));
       });
     }, { root: rad, threshold: 0.6 });
-    [].forEach.call(rad.children, function (t) { obs.observe(t); });
+    skjermer.forEach(function (s) { obs.observe(s); });
   }
 })();
 </script>
