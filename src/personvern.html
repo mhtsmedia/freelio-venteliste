@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personvern | Freelio venteliste</title>
+<meta name="description" content="Hva Freelio lagrer når du melder deg på ventelisten, hvorfor, og hvordan du ber om å bli slettet.">
+<link rel="canonical" href="{{NETTADRESSE}}personvern.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Freelio">
+<meta property="og:title" content="Personvern | Freelio venteliste">
+<meta property="og:description" content="Hva vi lagrer når du melder deg på ventelisten, og hvordan du blir slettet.">
+<meta property="og:url" content="{{NETTADRESSE}}personvern.html">
+<meta property="og:image" content="{{NETTADRESSE}}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Figtree";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-latin.woff2) format("woff2")}
+:root{--bg:#FFFFFF;--line:#EBEBED;--fg:#0A0A0B;--muted:#6B6B74;--accent:#0E7C57;--accent-ink:#0B6B4A;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0B0B0C;--line:#1F1F23;--fg:#F5F5F6;--muted:#9B9BA4;--accent:#34C68E;--accent-ink:#5ED8A8;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+a{color:var(--accent-ink)}
+.tilbake{display:inline-block;font-weight:600;text-decoration:none;margin-bottom:18px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:19px;letter-spacing:-.01em;margin:28px 0 6px}
+p,ul{margin:0 0 10px}
+ul{padding-left:20px}
+li{margin-bottom:4px}
+.dato{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);max-width:680px;margin:0 auto;padding:18px 16px 28px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <a class="tilbake" href="./">← Til ventelisten</a>
+  <h1>Personvern for ventelisten</h1>
+  <p class="dato">Sist oppdatert 1. desember 2026</p>
+  <p>Denne siden gjelder bare ventelisten for Freelio. Her står hva vi lagrer når du melder deg på, hvorfor vi gjør det, og hvordan du blir slettet.</p>
+
+  <h2>Hva vi lagrer</h2>
+  <ul>
+    <li>E-postadressen din.</li>
+    <li>Om du trenger en fotograf eller videograf, eller vil ta oppdrag.</li>
+    <li>Området du valgte.</li>
+    <li>At du har gitt samtykke, og når du meldte deg på.</li>
+    <li>Hvor du fant siden, hvis lenken du kom fra viser det (for eksempel «instagram»).</li>
+  </ul>
+  <p>Vi lagrer ikke navn, telefonnummer eller adresse. Siden bruker ingen cookies og ingen statistikkverktøy.</p>
+
+  <h2>Hvorfor vi lagrer det</h2>
+  <ul>
+    <li>For å sende deg e-post om lanseringen av Freelio.</li>
+    <li>For å gi de første {{TILBUD_PLASSER}} på listen {{TILBUD_GEBYR}}&nbsp;% gebyr {{TILBUD_VARIGHET}}.</li>
+    <li>For å vite hvor det er flest som vil bruke appen, så vi vet hvor vi skal starte.</li>
+  </ul>
+  <p>Vi bruker opplysningene bare til dette. Vi selger dem ikke og deler dem ikke med andre for markedsføring.</p>
+
+  <h2>Grunnlag</h2>
+  <p>Vi lagrer opplysningene fordi du har samtykket til det. Du kan trekke samtykket når som helst.</p>
+
+  <h2>Hvor opplysningene ligger</h2>
+  <p>Ventelisten lagres i en database hos Supabase, som er leverandøren vår. Supabase kan lagre tekniske logger, som IP-adresse, i en kort periode for drift og sikkerhet.</p>
+
+  <h2>Hvor lenge vi lagrer dem</h2>
+  <p>Vi sletter opplysningene når du melder deg av, eller senest 12 måneder etter at Freelio er lansert.</p>
+
+  <h2>Slik blir du slettet</h2>
+  <p>Send en e-post til <a href="mailto:{{KONTAKT_EPOST}}?subject=Slett%20meg%20fra%20ventelisten">{{KONTAKT_EPOST}}</a> fra adressen du meldte deg på med, og skriv «Slett meg». Vi sletter deg innen 30 dager og svarer når det er gjort.</p>
+  <p>Du kan også be om å se hva vi har lagret om deg, eller få det rettet, på samme adresse.</p>
+
+  <h2>Klage</h2>
+  <p>Mener du at vi behandler opplysningene dine feil, kan du klage til <a href="https://www.datatilsynet.no/" rel="noopener">Datatilsynet</a>.</p>
+</main>
+<footer>© {{AAR}} Freelio · <a href="mailto:{{KONTAKT_EPOST}}">{{KONTAKT_EPOST}}</a></footer>
+</body>
+</html>

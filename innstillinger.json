@@ -1,0 +1,11 @@
+{
+  "nettadresse": "https://mhtsmedia.github.io/freelio-venteliste/",
+  "kontaktEpost": "freelio.norge@gmail.com",
+  "gebyrProsent": 5,
+  "tilbud": {
+    "plasser": 100,
+    "gebyrProsent": 0,
+    "varighet": "den første måneden"
+  },
+  "eksempelPris": 2500
+}
